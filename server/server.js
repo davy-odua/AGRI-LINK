@@ -1,3 +1,5 @@
+import dns from "node:dns";
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 import "dotenv/config";
 import express from "express";
@@ -9,6 +11,8 @@ import connectDB from "./config/mongodb.js";
 const app = express();
 
 const port = process.env.PORT || 8000
+
+await connectDB();
 
 app.use(cors({credentials: true}));  //Tells browser to allow frontend to talk to backend
 app.use(express.json());          //Allows express to read json requests sent from the frontend and put them inside req.body
