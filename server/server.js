@@ -1,0 +1,21 @@
+
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import cookieparser from "cookie-parser";
+
+
+const app = express();
+
+const port = process.env.PORT || 8000
+
+app.use(cors({credentials: true}));  //Tells browser to allow frontend to talk to backend
+app.use(express.json());          //Allows express to read json requests sent from the frontend and put them inside req.body
+app.use(cookieparser());         //Allows the express to read cookies sent by the browser and put them in res.cookies
+
+//API ENDPOINTS
+
+
+app.listen(port, () => console.log(`Server Started on Port: ${port}`));
+
+export default app;
