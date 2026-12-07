@@ -12,8 +12,9 @@ const userSchema = new Schema({
     isAuthenticated: {type:Boolean, default:false},
     resetOtp: {type:String, default: ''},
     resetOtpExpireAt: {type:Number, default:0}
+}, {timestamps: true});
 
-})
+
 
 
 
