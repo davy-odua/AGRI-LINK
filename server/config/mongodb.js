@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const connectDB = async(req, res) => {
+const connectDB = async() => {
     try {
         //1.Set up the listener
         mongoose.connection.on('connected',() => 

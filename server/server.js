@@ -16,7 +16,7 @@ await connectDB();
 
 app.use(cors({credentials: true}));  //Tells browser to allow frontend to talk to backend
 app.use(express.json());          //Allows express to read json requests sent from the frontend and put them inside req.body
-app.use(cookieparser());         //Allows the express to read cookies sent by the browser and put them in res.cookies
+app.use(cookieparser());         //Allows the express to read cookies sent by the browser and put them in req.cookies
 
 //API ENDPOINTS
 
