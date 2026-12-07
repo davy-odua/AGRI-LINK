@@ -15,8 +15,7 @@ const userSchema = new Schema({
 }, {timestamps: true});
 
 
-
-
-
-
+//Now using the above schema create the user Model
+//Tell mongoose to search for any model named user and if it does not find it, it should create a model named user
+const userModel = mongoose.models.user || mongoose.model('user', userSchema);
 
