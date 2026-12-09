@@ -16,8 +16,13 @@ export const register = async(req, res) => {
         }
         //If user does not exist then hash the password and save it in the database
         const hashedPassword = await bcrypt.hash(password, 10);
-        
-        
+        password.save(hashedPassword);
+
+        //After saving the password now you have to send the token inside a cookie
+        const token = String(Math.floor(100000 + Math.random() * 900000));
+
+        //Return a success message
+        res.json({success: true, message: "User Registered Successfylly"});
 
     } catch (error) {
         return res.json({success:false, message: error.message});
