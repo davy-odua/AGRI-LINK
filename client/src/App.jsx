@@ -3,12 +3,14 @@ import './App.css'
 import Home from './pages/Home.jsx'
 import {Routes, Route} from 'react-router-dom'
 import Topbar from './components/TopBar.jsx'
+import Navbar from './components/Navbar.jsx'
 
 
 const App = () => {
   return (
     <>
     <Topbar/>
+    <Navbar/>
     {/* Any component outside <routes> stay visible on every page */}
     <Routes>
       <Route path="/" element={<Home/>} />
