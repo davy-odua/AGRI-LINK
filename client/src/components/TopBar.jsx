@@ -3,7 +3,12 @@ import "./TopBar.css"
 
 const TopBar = () => {
   return (
-    <>TopBar</>
+    <>
+    <div className="top space">
+      <p>A better harvest. A fairer market.</p>
+      <li>Growing together in Nakuru County</li>
+    </div>
+    </>
   )
 }
 

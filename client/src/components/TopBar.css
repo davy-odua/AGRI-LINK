@@ -1,0 +1,11 @@
+.top{
+    border: 2px solid black;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(3, 88, 3);
+    color: #fff;
+    border: none;
+}
