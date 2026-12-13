@@ -35,7 +35,17 @@ export const register = async(req, res) => {
 
 
 export const login = async (req, res) => {
+    const {email, password} = req.body;
+    if(!email || !password){
+        return res.json({success:false, message: "All fields are required"})
+    }
+
     try {
+    //1. Check if the user exists
+    const user = await userModel.findOne({email});
+    if(!user){
+        return res.json({success: false, message: "User does not exist"});
+    }
         
     } catch (error) {
         return res.json({success:false, message: error.message});
