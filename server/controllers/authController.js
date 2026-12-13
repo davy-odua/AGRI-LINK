@@ -31,8 +31,18 @@ export const register = async(req, res) => {
     } catch (error) {
         return res.json({success:false, message: error.message});
     }
-
 }
+
+
+export const login = async (req, res) => {
+    try {
+        
+    } catch (error) {
+        return res.json({success:false, message: error.message});
+    }
+}
+
+
 
 
 
