@@ -9,17 +9,21 @@ export const register = async(req, res) => {
     }
 
     try {
-        //Check if the user exists in the database. If the user exists then you cannot register him again
+        //1. Check if the user exists in the database.
         const existing = await userModel.findOne({email});
         if(existing){
             return res.json({success: false, message: "User Already Exists"});
         }
-        //If user does not exist then hash the password and save it in the database
+        //2. If user does not exist then hash the password and save it in the database
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        //After saving the password now you have to send the token inside a cookie
-        const token = String(Math.floor(100000 + Math.random() * 900000));
-        //Put the token inside the cookie and send it inside the token
+        //3. Create a new user and save the user in the database
+        const user = await new userModel({
+            firstName,
+            lastName,
+            email,
+            password: hashedPassword
+        });
 
         //Return a success message
         res.json({success: true, message: "User Registered Successfylly"});
