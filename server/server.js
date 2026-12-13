@@ -19,6 +19,7 @@ app.use(express.json());          //Allows express to read json requests sent fr
 app.use(cookieparser());         //Allows the express to read cookies sent by the browser and put them in req.cookies
 
 //API ENDPOINTS
+app.post('/api/auth');
 
 
 app.listen(port, () => console.log(`Server Started on Port: ${port}`));
