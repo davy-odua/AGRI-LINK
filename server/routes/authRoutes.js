@@ -1,6 +1,8 @@
 import express from "express"
 import { register } from "../controllers/authController.js";
 
-const router = express.Router();
+const authRouter = express.Router();
 
-router.post('/register', register);
+authRouter.post('/register', register);
+
+export default authRouter;

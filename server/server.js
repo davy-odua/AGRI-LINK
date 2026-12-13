@@ -6,6 +6,7 @@ import express from "express";
 import cors from "cors";
 import cookieparser from "cookie-parser";
 import connectDB from "./config/mongodb.js";
+import authRouter from "./routes/authRoutes.js";
 
 
 const app = express();
@@ -19,7 +20,7 @@ app.use(express.json());          //Allows express to read json requests sent fr
 app.use(cookieparser());         //Allows the express to read cookies sent by the browser and put them in req.cookies
 
 //API ENDPOINTS
-app.post('/api/auth');
+app.post('/api/auth', authRouter);
 
 
 app.listen(port, () => console.log(`Server Started on Port: ${port}`));
