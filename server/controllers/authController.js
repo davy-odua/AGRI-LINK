@@ -112,8 +112,32 @@ export const logout = async (req, res) => {
     }
 }
 
-export const sendVerifyEmailOtp = () => {
+export const sendVerifyOtp = async (req, res) => {
+    //1. Obtain the user's id 
+    try {
+        const userId = req.userId;
+    //2. Find the user in the database
+        const user = await userModel.findById(userId);
+        if(!user){
+            return res.json({success: false, message: "User Not Found"});
+        }
 
+    //3. If the user is actually found then create the otp
+        const otp = String(Math.floor(100000 + Math.random() * 900000));
+
+    //4. Now send the user this verify otp
+        const mailOption = {
+            from: process.env.SENDER_EMAIL,
+            to: user.email,
+            subject: "Verify Yuor Email",
+            text: `Your otp is ${otp}. Use it to verify your account`
+        }
+        await transporter.sendMail(mailOption);
+
+        
+    } catch (error) {
+        return res.json({success: false, message: error.message});        
+    }
 }
 
 
