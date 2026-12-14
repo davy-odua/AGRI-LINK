@@ -1,6 +1,7 @@
-import userModel from "../models/userModel.js";
-import bcrypt from "bcryptjs";
+import userModel from "../models/userModel.js"
+import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
+import transporter from "../"
 
 export const register = async(req, res) => {
     const {firstName, lastName, email, password} = req.body;
@@ -44,7 +45,7 @@ export const register = async(req, res) => {
             from: process.env.SENDER_EMAIL,
             to: email,
             subject: "Welcome to AGRILINK",
-            text: `Welcome to AGRILINK. Your email is ${email}`
+            text: `Welcome to AGRILINK. Your account has been created with email ${email}`
         });
         await transporter.sendMail(mailOption);
 
