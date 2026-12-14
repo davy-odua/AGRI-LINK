@@ -25,6 +25,12 @@ export const register = async(req, res) => {
             password: hashedPassword
         });
 
+        await user.save();
+        
+        //4. Create a token and then put it in the cookie and send it inside the cookie
+        const token = String(Math.floor(100000 + Math.random() * 900000));
+
+
         //Return a success message
         res.json({success: true, message: "User Registered Successfylly"});
 
