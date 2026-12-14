@@ -71,7 +71,27 @@ export const login = async (req, res) => {
     if(!user){
         return res.json({success: false, message: "User does not exist"});
     }
-        
+
+    //2. If user exists, compare the passwords
+    const isMatch = await bcrypt.compare(password, user.password);
+    if(!isMatch){
+        return res.json({success:false, message: "Invalid Password"});
+    }
+
+    //3. If user exists and passwords match then create a token 
+    const token = jwt.sign({id:user._id}, process.env.JWT_SECRET, {expiresIn: '7d'});
+
+    //4. Put the token inside a cookie
+    res.cookie('token', token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        samesite: process.env.NODE_ENV === 'production' ? 'none': 'strict',
+        maxAge: 7 * 24 * 60 * 60 * 1000
+    });
+    
+    //5. Return a success message
+    return res.json({success: true, message: "Login Successful"});
+    
     } catch (error) {
         return res.json({success:false, message: error.message});
     }
