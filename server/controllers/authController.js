@@ -1,5 +1,6 @@
 import userModel from "../models/userModel.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken"
 
 export const register = async(req, res) => {
     const {firstName, lastName, email, password} = req.body;
@@ -28,7 +29,24 @@ export const register = async(req, res) => {
         await user.save();
         
         //4. Create a token and then put it in the cookie and send it inside the cookie
-        const token = String(Math.floor(100000 + Math.random() * 900000));
+        const token = jwt.sign({id:user._id}, process.env.JWT_SECRET, {expiresIn:'7d'});
+
+        //5. Put the token inside the cookie and then send it.
+        res.cookie('token', token, {
+            httpOnly: true,     //This prevents javascript in the browser from reading the cookie
+            secure: process.env.NODE_ENV === 'production',    //ensure that it uses https in production environment
+            samesite: process.env.NODE_ENV === 'production' ? 'none': 'strict', 
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+
+        //6. Send the welcome email
+        const mailOption = ({
+            from: process.env.SENDER_EMAIL,
+            to: email,
+            subject: "Welcome to AGRILINK",
+            text: `Welcome to AGRILINK. Your email is ${email}`
+        });
+        await transporter.sendMail(mailOption);
 
 
         //Return a success message
