@@ -100,8 +100,13 @@ export const login = async (req, res) => {
 export const logout = async (req, res) => {
     //Here we don't need anything from the req.body. We just need to clear the cookie
     try {
-        
-        return res.json({success: true, message: "Login Successful"});        
+        res.clearCookie('token', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            samesite: process.env.NODE_ENV === 'production' ? 'none': 'strict'
+        });
+
+        return res.json({success: true, message: "Logout Successful"});        
     } catch (error) {
         return res.json({success: false, message: error.message});
     }
