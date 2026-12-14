@@ -118,14 +118,20 @@ export const sendVerifyOtp = async (req, res) => {
         const userId = req.userId;
     //2. Find the user in the database
         const user = await userModel.findById(userId);
-        if(!user){
-            return res.json({success: false, message: "User Not Found"});
+
+    //3. Check if the user is verified
+        if(isAuthenticated){
+            return res.json({success: false, message: "Account already veriified"});
         }
 
-    //3. If the user is actually found then create the otp
+    //4. If the user is not verified then create the otp and save the user details in the database
         const otp = String(Math.floor(100000 + Math.random() * 900000));
+        user.verifyOtp = otp;
+        user.verifyOtpExpireAt = Date.now() + 15 * 60 * 1000;
 
-    //4. Now send the user this verify otp
+        await user.save();
+
+    //5. Now send the user this verify otp
         const mailOption = {
             from: process.env.SENDER_EMAIL,
             to: user.email,
