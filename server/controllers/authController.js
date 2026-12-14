@@ -1,7 +1,7 @@
 import userModel from "../models/userModel.js"
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
-import transporter from "../"
+import transporter from "../config/nodemailer.js"
 
 export const register = async(req, res) => {
     const {firstName, lastName, email, password} = req.body;
