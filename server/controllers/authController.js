@@ -272,7 +272,6 @@ export const resetPassword = async(req, res) => {
         //5. Return a success response
         return res.json({success: true, message: "Password reset Successfully"});
 
-
     } catch (error) {
         return res.json({success: false, message: error.message});    
     }
