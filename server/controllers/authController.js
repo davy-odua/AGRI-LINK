@@ -140,6 +140,7 @@ export const sendVerifyOtp = async (req, res) => {
         }
         await transporter.sendMail(mailOption);
 
+        res.json({success:true, message: "Verification Email Sent Successfully"});
         
     } catch (error) {
         return res.json({success: false, message: error.message});        
