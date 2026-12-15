@@ -191,5 +191,89 @@ export const verifyEmail = async (req, res) => {
     }
 }
 
-//Write a controller function to check the user details
+//Write a controller function to check if the user is logged in
+export const isAuthenticated = async(req, res) => {
+    try {
+        
+        res.json({success: true});
 
+    } catch (error) {
+        return res.json({success: false, message: error.message});        
+    }
+}
+
+export const sendResetOtp = async(req, res) => {
+    try {
+        //1. We need the email where we will send the reset password otp
+        const {email} = req.body;
+
+        //2. check if the user exists.
+        const user = await userModel.findOne({email});
+        if(!user){
+            return res.json({success: false, message: "User does not exist"});             
+        }
+
+        //3. If the user actually exists, create the otp save the otp details and save the user
+        const otp = String(Math.floor(100000 + Math.random() * 900000));
+        user.resetOtp = otp;
+        user.resetOtpExpireAt = Date.now() + 15 * 60 * 1000;
+
+        await user.save();
+
+        //4. Send the otp to the user's email
+        const mailOption = {
+            from: process.env.SENDER_EMAIL,
+            to: email,
+            subject: 'Send Verification Otp',
+            text: `Your OTP is ${otp}. Use is to reset your password.`
+        }
+        await transporter.sendMail(mailOption);
+
+        //5. return a success message
+        return res.json({success: true, message: "Reset Otp sent Successfully"});
+
+    } catch (error) {
+        return res.json({success: false, message: error.message});             
+    }
+}
+
+export const resetPassword = async(req, res) => {
+    try {
+        //1. We need the email, reset otp and the new password from the request body
+        const {email, otp, newPassword} = req.body;
+        if(!email || !otp || !newPassword){
+            return res.json({success: false, message: "All fields are required"}); 
+        }
+
+        //2. Check if the user actually exists
+        const user = await userModel.findOne({email});
+        if(!user){
+            return res.json({success: false, message: "Invalid User"}); 
+        }
+
+        //3. Check if the otp is valid and is not expired
+        if(user.resetOtp === '' || user.resetOtp !== otp){
+            return res.json({success: false, message: "Invalid OTP"}); 
+        }
+
+        if(Date.now() > user.resetOtpExpireAt){
+            return res.json({success: false, message: "Otp Expired"}); 
+        }
+
+        //4. If the otp is valid, hash and save the new password
+        const password = await bcrypt.hash(newPassword, 10);
+        user.password = password;
+
+        user.resetOtp = '';
+        user.resetOtpExpireAt = 0;
+
+        await user.save();
+
+        //5. Return a success response
+        return res.json({success: true, message: "Password reset Successfully"});
+
+
+    } catch (error) {
+        return res.json({success: false, message: error.message});    
+    }
+}
