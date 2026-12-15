@@ -120,7 +120,7 @@ export const sendVerifyOtp = async (req, res) => {
         const user = await userModel.findById(userId);
 
     //3. Check if the user is verified
-        if(isAuthenticated){
+        if(user.isAuthenticated){
             return res.json({success: false, message: "Account already veriified"});
         }
 
@@ -147,5 +147,47 @@ export const sendVerifyOtp = async (req, res) => {
     }
 }
 
+export const verifyEmail = async (req, res) => {
 
+    try {
+        //1. Get the otp and the user Id
+        const {otp} = req.body || {};
+        const userId = req.userId;    //This is extracted from the middleware
+
+        if(!otp || !userId){
+            return res.json({success:false, message: "Missing Details"});
+        }
+
+        //2. Check if the user exists
+        const user = await userModel.findById(userId);
+        if(!user){
+            return res.json({success: false, message: "User Not Found"});
+        }
+
+        //3. Check if the otp is valid
+        if(user.verifyOtp = '' || user.verifyOtp !== otp){
+            return res.json({success:false, message: "Invalid OTP"});
+        }
+
+        if(Date.now() > user.verifyOtpExpireAt ){
+            return res.json({success:false, message: "OTP Expired"});
+        }
+
+        //4. Now set the user as authenticated
+        user.isAuthenticated = true;
+
+        //5. Reset the user details in the database and save the details
+        user.verifyOtp = '';
+        user.verifyOtpExpireAt = 0;
+
+        //6. Save the user 
+        await user.save();
+
+        //7.Return a success message
+        return res.json({success: true, message: "User Verified Successfully"});
+
+    } catch (error) {
+        return res.json({success: false, message: error.message});
+    }
+}
 
