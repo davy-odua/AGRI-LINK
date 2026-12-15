@@ -7,7 +7,8 @@ const Navbar = () => {
     <>
     <nav className='navbar space'>
       <Link to="/" className='navbar-logo'>
-        <h1>AGRILINK.</h1>
+        
+        <h1> AGRILINK.</h1>
       </Link>
       <ul className='navbar-links'>
         <li><Link to="/marketplace">Marketplace</Link></li>
@@ -17,7 +18,7 @@ const Navbar = () => {
       <div className='navbar-actions'>
         <Link to="/cart" className='cart-link'>cart</Link>
         <Link to="/login" className='login-btn'>Log in</Link>
-        <Link to="/signin" className='signin-btn'>Sign in</Link>
+        <Link to="/signup" className='signup-btn'>Sign up</Link>
       </div>     
     </nav>
 

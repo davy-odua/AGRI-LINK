@@ -1,0 +1,38 @@
+.home{
+    background: rgb(244, 245, 242);
+}
+
+.home-intro{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.intro-left, .intro-right{
+    flex-basis: 48%;
+    margin: 4rem 0;
+}
+.intro-right, img{
+    width: 100%;
+    border-radius: 5%;
+}
+.intro-left p{
+    font-size: 10px;
+    margin-bottom: 1rem;
+}
+.intro-left h1{
+    font-size: 3.5rem;
+}
+.intro-left h4{
+    font-size: 17px;
+    font-weight: 100;
+    margin: 1rem 0;
+}
+.intro-btn button{
+    margin-right: 1rem;
+    padding: 0.7rem 2rem;
+    border-radius: 10px;
+}
+.intro-btn .green-btn{
+    background: rgb(88, 143, 6);
+    color: #fff;
+}
