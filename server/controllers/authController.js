@@ -120,7 +120,7 @@ export const sendVerifyOtp = async (req, res) => {
         const user = await userModel.findById(userId);
 
     //3. Check if the user is verified
-        if(user.isAuthenticated){
+        if(user.isAccountVerified){
             return res.json({success: false, message: "Account already veriified"});
         }
 
@@ -174,7 +174,7 @@ export const verifyEmail = async (req, res) => {
         }
 
         //4. Now set the user as authenticated
-        user.isAuthenticated = true;
+        user.isAccountVerified = true;
 
         //5. Reset the user details in the database and save the details
         user.verifyOtp = '';
@@ -190,4 +190,6 @@ export const verifyEmail = async (req, res) => {
         return res.json({success: false, message: error.message});
     }
 }
+
+//Write a controller function to check the user details
 
