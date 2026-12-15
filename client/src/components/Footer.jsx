@@ -27,7 +27,7 @@ const Footer = () => {
                 <h3>Let’s talk</h3>
                 <p>agrilink@gmail.com</p>
                 <p>Contact details coming soon</p>
-                <p>Made for our farming comminity</p>
+                <p>Made for our farming community</p>
             </div>
         </section>
         <div className='footer-line space'>
