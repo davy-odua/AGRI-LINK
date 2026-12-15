@@ -1,0 +1,30 @@
+.footer{
+    background: rgb(2, 56, 2);
+    color: #e7e5e5;
+    padding-top: 3rem;
+}
+.footer-row{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.footer-col{
+    flex-basis: 20%;
+    margin-bottom: 2rem;
+}
+.col-1{
+    flex-basis: 35%;
+}
+.footer-col p{
+    font-size: 16px;
+    line-height: 3rem;
+}
+.footer-line{
+    border-top: 0.5px solid #555252;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.footer .footer-text{
+    padding: 1rem 0;
+}

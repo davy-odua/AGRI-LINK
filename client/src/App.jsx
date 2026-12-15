@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx'
 import {Routes, Route} from 'react-router-dom'
 import Topbar from './components/TopBar.jsx'
 import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
 
 
 const App = () => {
@@ -15,6 +16,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<Home/>} />
     </Routes>
+    <Footer/>
     </>
   )
 }
