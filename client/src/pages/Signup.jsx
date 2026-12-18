@@ -1,6 +1,7 @@
 import React from 'react'
 import { assets } from '../assets/assets'
 import './Signup.css'
+import { Link } from 'react-router-dom'
 
 const Signup = () => {
   return (
@@ -62,7 +63,7 @@ const Signup = () => {
                         </div>
 
                         <div className='location-col'>
-                            <label htmlFor="subCounty">Sub County</label>
+                            <label htmlFor="subCounty">Sub-County</label>
                             <select name="subCounty" id="subCounty">
                                 <option value="rongai">Rongai</option>
                                 <option value="njoro">Njoro</option>
@@ -73,7 +74,7 @@ const Signup = () => {
                         </div>
                     </div>
                     <button>Create my Account</button>
-                    <p>Already part of the community? <span>Sign in</span></p>
+                    <p>Already part of the community? <Link to='/login'>Log in</Link> </p>  
                 </form>
             </div>
         </section>

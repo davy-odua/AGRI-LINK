@@ -1,6 +1,7 @@
 import React from 'react'
 import { assets } from '../assets/assets'
 import './Login.css'
+import { Link } from 'react-router-dom'
 
 const Login = () => {
   return (
@@ -37,7 +38,8 @@ const Login = () => {
                     </div>
                     <h4>Forgot password?</h4>
                     <button>Sign in</button>
-                    <p>New to AGRILINK? <span>Create an account</span></p>
+
+                    <p>New to AGRILINK? <Link to='/signup'>Create an account</Link> </p>
                 </form>
             </div>
         </section>
