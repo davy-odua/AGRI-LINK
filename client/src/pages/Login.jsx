@@ -11,7 +11,7 @@ const Login = () => {
                 <h1>AL</h1>
                 <h3>YOUR NEXT CHAPTER STARTS HERE</h3>
                 <h2>Local connections.<br />Lasting growth.</h2>
-                <p>Join a community making the bean market work better for everyone in <br /> Nakuru County.</p>
+                <p>Join a community making the bean market work better for everyone in Nakuru County.</p>
                 <h4>Fair prices. Real people. Better business.</h4>
                 <img src={assets.farmer} alt="" />
             </div>
