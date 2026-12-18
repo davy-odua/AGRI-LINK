@@ -5,6 +5,7 @@ import {Routes, Route} from 'react-router-dom'
 import Topbar from './components/TopBar.jsx'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import Login from './pages/Login.jsx'
 
 
 const App = () => {
@@ -15,6 +16,7 @@ const App = () => {
     {/* Any component outside <routes> stay visible on every page */}
     <Routes>
       <Route path="/" element={<Home/>} />
+      <Route path="/login" element={<Login/>} />
     </Routes>
     <Footer/>
     </>

@@ -1,0 +1,28 @@
+.login-section{
+    display: flex;
+    justify-content: space-between;
+}
+.login-left, .login-right{
+    flex-basis: 45%;
+    margin: 4rem 0;
+}
+.login-right{
+    border: 2px solid beige;
+}
+.login-right input{
+    display: block;
+}
+/* Login left */
+.login-left h1{
+    margin: 1rem 0;
+}
+.login-left h3{
+    font-size: 12px;
+}
+.login-left h2{
+    font-size: 40px;
+    margin: 1rem 0;
+}
+.login-left h4{
+    margin: 1rem 0;    
+}
