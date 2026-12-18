@@ -6,12 +6,8 @@
     flex-basis: 45%;
     margin: 4rem 0;
 }
-.login-right{
-    border: 2px solid beige;
-}
-.login-right input{
-    display: block;
-}
+
+
 /* Login left */
 .login-left h1{
     margin: 1rem 0;
@@ -25,4 +21,40 @@
 }
 .login-left h4{
     margin: 1rem 0;    
+}
+
+/* Login right */
+.login-right{
+    border: 2px solid beige;
+    padding: 2rem;
+}
+.login-right input, .login-right select{
+    display: block;
+    width: 100%;
+    padding: 0.8rem 0;
+    border-radius: 8px;
+    border: 1px solid rgb(105, 102, 102);
+    padding-left: 1rem;
+}
+.login-right h3{
+    margin: 1rem 0;
+}
+.form-row{
+    margin: 1rem 0;
+}
+form h4{
+    margin: 1.5rem 0;
+    text-align: right;
+}
+form button{
+    width: 100%;
+    padding: 0.8rem;
+    background: rgb(4, 91, 4);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+form p{
+    text-align: center;
+    margin-top: 1rem;
 }

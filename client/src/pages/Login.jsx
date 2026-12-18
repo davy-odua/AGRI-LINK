@@ -20,17 +20,20 @@ const Login = () => {
                 <h3>Sign in to your AGRILINK account.</h3>
 
                 <form action="">
-                    <div>
-                        <label htmlFor="">Email:</label>
-                        <input type="text" placeholder='example@gmail.com' />                        
+                    <div className='form-row'>
+                        <label htmlFor="email">Email</label>
+                        <input type="email" id='email' name='email' placeholder='example@gmail.com'/>                        
                     </div>
-                    <div>
-                        <label htmlFor="">Email:</label>
-                        <input type="text" placeholder='example@gmail.com' />                        
+                    <div className='form-row' >
+                        <label htmlFor="password">Password</label>
+                        <input type="password" id='password' name='password' placeholder='At least 6 characters' />                        
                     </div>
-                    <div>
-                        <label htmlFor="">Email:</label>
-                        <input type="text" placeholder='example@gmail.com' />                        
+                    <div className='form-row' >
+                        <label htmlFor="user">Sign in as</label>
+                        <select name="user" id="user">
+                            <option value="farmer">Farmer</option>
+                            <option value="buyer">Buyer</option>
+                        </select>                      
                     </div>
                     <h4>Forgot password?</h4>
                     <button>Sign in</button>
