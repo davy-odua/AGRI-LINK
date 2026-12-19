@@ -7,6 +7,7 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
     {/* Any component outside <routes> stay visible on every page */}
     <Routes>
       <Route path="/" element={<Home/>} />
+      {/* <Route path="/" element={<Dashboard/>} /> */}
       <Route path="/login" element={<Login/>} />
       <Route path="/signup" element={<Signup/>} />
     </Routes>

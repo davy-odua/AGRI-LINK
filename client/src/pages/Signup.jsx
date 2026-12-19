@@ -31,20 +31,20 @@ const Signup = () => {
                         <input type="email" id='email' name='email' placeholder='example@gmail.com'/>                        
                     </div>
 
-                    <div className='form-row'>
+                    {/* <div className='form-row'>
                         <label htmlFor="phone">Phone number</label>
                         <input type="text" id='phone' name='phone' placeholder='0700000000'/>                        
-                    </div>
+                    </div> */}
 
                     <div className='form-row' >
                         <label htmlFor="password">Password</label>
                         <input type="password" id='password' name='password' placeholder='At least 6 characters' />                        
                     </div>
 
-                    <div className='form-row' >
+                    {/* <div className='form-row' >
                         <label htmlFor="confirmPassword">Confirm password</label>
                         <input type="password" id='confirmPassword' name='confirmPassword' placeholder='Enter Your Password Again' />                        
-                    </div>
+                    </div> */}
 
                     <div className='form-row' >
                         <label htmlFor="user">I am a</label>
@@ -54,7 +54,7 @@ const Signup = () => {
                         </select>                      
                     </div>
 
-                    <div className="location">
+                    {/* <div className="location">
                         <div className='location-col'>
                             <label htmlFor="county">County</label> <br />
                             <select name="county" id="county">
@@ -72,7 +72,7 @@ const Signup = () => {
                                 <option value="nakuruTown">Nakuru Town</option>
                             </select>
                         </div>
-                    </div>
+                    </div> */}
                     <button>Create my Account</button>
                     <p>Already part of the community? <Link to='/login'>Log in</Link> </p>  
                 </form>

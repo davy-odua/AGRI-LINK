@@ -1,0 +1,38 @@
+.dashboard{
+    background: rgb(244, 245, 242);
+}
+
+.dashboard-intro{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.dashboard-left, .dashboard-right{
+    flex-basis: 48%;
+    margin: 4rem 0;
+}
+.dashboard-right, img{
+    width: 100%;
+    border-radius: 5%;
+}
+.dashboard-left p{
+    font-size: 10px;
+    margin-bottom: 1rem;
+}
+.dashboard-left h1{
+    font-size: 3.5rem;
+}
+.dashboard-left h4{
+    font-size: 17px;
+    font-weight: 100;
+    margin: 1rem 0;
+}
+.dashboard-btn button{
+    margin-right: 1rem;
+    padding: 0.7rem 2rem;
+    border-radius: 10px;
+}
+.dashboard-btn .green-btn{
+    background: rgb(88, 143, 6);
+    color: #fff;
+}
