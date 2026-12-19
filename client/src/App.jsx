@@ -17,8 +17,8 @@ const App = () => {
     <Navbar/>
     {/* Any component outside <routes> stay visible on every page */}
     <Routes>
-      {/* <Route path="/" element={<Home/>} /> */}
-      <Route path="/" element={<Dashboard/>} />
+      <Route path="/" element={<Home/>} />
+      <Route path="/dashboard" element={<Dashboard/>} />
       <Route path="/login" element={<Login/>} />
       <Route path="/signup" element={<Signup/>} />
     </Routes>
