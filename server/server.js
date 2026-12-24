@@ -15,9 +15,12 @@ const port = process.env.PORT || 8000
 
 await connectDB();
 
-app.use(cors({credentials: true}));  //Tells browser to allow frontend to talk to backend
+app.use(cors({
+    origin: ['http://localhost:5173', process.env.FRONTEND_URL].filter(Boolean),
+    credentials: true      // lets the browser send and receive the token cookie
+}));
 app.use(express.json());          //Allows express to read json requests sent from the frontend and put them inside req.body
-app.use(cookieparser());         //Allows the express to read cookies sent by the browser and put them in req.cookies
+app.use(cookieparser());          //Allows the express to read cookies sent by the browser and put them in req.cookies
 
 //API ENDPOINTS
 app.use('/api/auth', authRouter);

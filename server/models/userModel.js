@@ -1,12 +1,17 @@
 import mongoose, { Schema } from "mongoose";
-//In this file, create the userschema and use it to create the user model which will define the structure
-//of how users data will be stored in the database
+
+export const ROLES = ['farmer', 'buyer'];            // 'admin' is never selectable at sign-up
+export const COUNTIES = ['Nakuru'];
+export const SUB_COUNTIES = ['Rongai', 'Njoro', 'Naivasha', 'Molo', 'Nakuru Town'];
 
 const userSchema = new Schema({
-    firstName: {type:String, required: true},
-    lastName: {type:String, required: true},
+    username: {type:String, required: true, trim:true},
     email: {type:String, required:true, unique:true, lowercase:true, trim:true},
+    phone: {type:String, required:true, unique:true, trim:true},   // stored as 2547XXXXXXXX
     password: {type:String, required:true},
+    role: {type:String, enum:ROLES, required:true},
+    county: {type:String, enum:COUNTIES, default:'Nakuru'},
+    subCounty: {type:String, enum:SUB_COUNTIES, required:true},
     verifyOtp: {type:String, default:''},
     verifyOtpExpireAt: {type:Number, default:0},
     isAccountVerified: {type:Boolean, default:false},
@@ -14,9 +19,6 @@ const userSchema = new Schema({
     resetOtpExpireAt: {type:Number, default:0}
 }, {timestamps: true});
 
-
-//Now using the above schema create the user Model
-//Tell mongoose to search for any model named user and if it does not find it, it should create a model named user
 const userModel = mongoose.models.user || mongoose.model('user', userSchema);
 
 export default userModel;

@@ -1,62 +1,84 @@
-import userModel from "../models/userModel.js"
+import userModel, { ROLES, COUNTIES, SUB_COUNTIES } from "../models/userModel.js"
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 import transporter from "../config/nodemailer.js"
 
-export const register = async(req, res) => {
-    const {firstName, lastName, email, password} = req.body;
+// Accepts 0712345678, 0112345678, +254712345678 or 254712345678 and returns 254712345678
+const normalizePhone = (input) => {
+    const cleaned = String(input).replace(/[\s-]/g, '');
+    if (!/^(?:\+?254|0)[17]\d{8}$/.test(cleaned)) return null;
+    return '254' + cleaned.replace(/^(?:\+?254|0)/, '');
+};
 
-    if(!firstName || !lastName || !email || !password){
-        return res.json({success:false, message: "All Fields are required"});
+export const register = async (req, res) => {
+    const { username, email, phone, password, role, county, subCounty } = req.body;
+
+    if (!username || !email || !phone || !password || !role || !county || !subCounty) {
+        return res.json({ success: false, message: "All fields are required" });
     }
+    if (password.length < 6) {
+        return res.json({ success: false, message: "Password must be at least 6 characters" });
+    }
+    if (!ROLES.includes(role)) {
+        return res.json({ success: false, message: "Invalid account type" });
+    }
+    if (!COUNTIES.includes(county) || !SUB_COUNTIES.includes(subCounty)) {
+        return res.json({ success: false, message: "Invalid location" });
+    }
+    const cleanPhone = normalizePhone(phone);
+    if (!cleanPhone) {
+        return res.json({ success: false, message: "Enter a valid Kenyan phone number" });
+    }
+    const cleanEmail = email.toLowerCase().trim();
 
     try {
-        //1. Check if the user exists in the database.
-        const existing = await userModel.findOne({email});
-        if(existing){
-            return res.json({success: false, message: "User Already Exists"});
+        const existing = await userModel.findOne({ $or: [{ email: cleanEmail }, { phone: cleanPhone }] });
+        if (existing) {
+            const message = existing.email === cleanEmail
+                ? "An account with this email already exists"
+                : "An account with this phone number already exists";
+            return res.json({ success: false, message });
         }
-        //2. If user does not exist then hash the password and save it in the database
+
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        //3. Create a new user and save the user in the database
-        const user = await new userModel({
-            firstName,
-            lastName,
-            email,
-            password: hashedPassword
+        const user = new userModel({
+            username: username.trim(),
+            email: cleanEmail,
+            phone: cleanPhone,
+            password: hashedPassword,
+            role,
+            county,
+            subCounty
         });
-
         await user.save();
-        
-        //4. Create a token and then put it in the cookie and send it inside the cookie
-        const token = jwt.sign({id:user._id}, process.env.JWT_SECRET, {expiresIn:'7d'});
 
-        //5. Put the token inside the cookie and then send it.
+        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+
         res.cookie('token', token, {
-            httpOnly: true,     //This prevents javascript in the browser from reading the cookie
-            secure: process.env.NODE_ENV === 'production',    //ensure that it uses https in production environment
-            samesite: process.env.NODE_ENV === 'production' ? 'none': 'strict', 
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',   // capital S
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        //6. Send the welcome email
-        const mailOption = ({
-            from: process.env.SENDER_EMAIL,
-            to: email,
-            subject: "Welcome to AGRILINK",
-            text: `Welcome to AGRILINK. Your account has been created with email ${email}`
-        });
-        await transporter.sendMail(mailOption);
+        // A mail failure must not make a successful sign-up look like a failure
+        try {
+            await transporter.sendMail({
+                from: process.env.SENDER_EMAIL,
+                to: cleanEmail,
+                subject: "Welcome to AGRILINK",
+                text: `Welcome to AGRILINK, ${user.username}. Your account has been created with email ${cleanEmail}.`
+            });
+        } catch (mailError) {
+            console.log("Welcome email failed:", mailError.message);
+        }
 
-
-        //Return a success message
-        res.json({success: true, message: "User Registered Successfylly"});
-
+        return res.json({ success: true, message: "User registered successfully" });
     } catch (error) {
-        return res.json({success:false, message: error.message});
+        return res.json({ success: false, message: error.message });
     }
-}
+};
 
 
 export const login = async (req, res) => {

@@ -67,3 +67,13 @@ form p{
 .location-col{
     flex-basis: 47%;
 }
+
+.error-message { 
+    color: #c0392b; 
+    font-size: 14px; 
+    margin: 4px 0 10px; 
+}
+button:disabled { 
+    opacity: 0.7; 
+    cursor: not-allowed; 
+}
