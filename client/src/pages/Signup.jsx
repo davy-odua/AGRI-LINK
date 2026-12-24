@@ -31,48 +31,11 @@ const Signup = () => {
                         <input type="email" id='email' name='email' placeholder='example@gmail.com'/>                        
                     </div>
 
-                    {/* <div className='form-row'>
-                        <label htmlFor="phone">Phone number</label>
-                        <input type="text" id='phone' name='phone' placeholder='0700000000'/>                        
-                    </div> */}
-
                     <div className='form-row' >
                         <label htmlFor="password">Password</label>
                         <input type="password" id='password' name='password' placeholder='At least 6 characters' />                        
                     </div>
 
-                    {/* <div className='form-row' >
-                        <label htmlFor="confirmPassword">Confirm password</label>
-                        <input type="password" id='confirmPassword' name='confirmPassword' placeholder='Enter Your Password Again' />                        
-                    </div> */}
-
-                    <div className='form-row' >
-                        <label htmlFor="user">I am a</label>
-                        <select name="user" id="user">
-                            <option value="farmer">Farmer</option>
-                            <option value="buyer">Buyer</option>
-                        </select>                      
-                    </div>
-
-                    {/* <div className="location">
-                        <div className='location-col'>
-                            <label htmlFor="county">County</label> <br />
-                            <select name="county" id="county">
-                                <option value="nakuru">Nakuru</option>
-                            </select>
-                        </div>
-
-                        <div className='location-col'>
-                            <label htmlFor="subCounty">Sub-County</label>
-                            <select name="subCounty" id="subCounty">
-                                <option value="rongai">Rongai</option>
-                                <option value="njoro">Njoro</option>
-                                <option value="naivasha">Naivasha</option>
-                                <option value="molo">Molo</option>
-                                <option value="nakuruTown">Nakuru Town</option>
-                            </select>
-                        </div>
-                    </div> */}
                     <button>Create my Account</button>
                     <p>Already part of the community? <Link to='/login'>Log in</Link> </p>  
                 </form>
